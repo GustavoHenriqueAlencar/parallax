@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura de Caos – Ciclo Determinista (∞)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'chaos-bg': '#0c0a12',
+              'chaos-surface': '#161224',
+              'chaos-muted': '#322550',
+              'chaos-accent': '#a855f7', // Violeta Caótico
+              'chaos-text': '#f1f0f5',
+              'chaos-subtext': '#9a8eb5',
+            },
+            fontFamily: {
+              'sans': ['Inter', 'sans-serif'],
+              'mono': ['"Roboto Mono"', 'monospace'],
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0c0a12;
+        background-image:
+          linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+        background-size: 32px 32px;
+        background-position: -1px -1px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(12, 10, 18, 0.9) 100%);
+        pointer-events: none;
+        z-index: 1;
+      }
+      
+      @keyframes glitch {
+        2%, 64% { transform: translate(2px, -2px) skew(0deg); }
+        4%, 60% { transform: translate(-2px, 2px) skew(0deg); }
+        62% { transform: translate(0, 0) skew(3deg); }
+      }
+      
+      .glitch-text {
+        position: relative;
+        animation: glitch 1s linear infinite;
+      }
+
+      .glitch-text::before,
+      .glitch-text::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0a0a;
+        overflow: hidden;
+      }
+
+      .glitch-text::before {
+        left: 2px;
+        text-shadow: -2px 0 #00f;
+        clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        animation: glitch 2s infinite linear reverse;
+      }
+
+      .glitch-text::after {
+        left: -2px;
+        text-shadow: -2px 0 #f00, 2px 2px #ff0;
+        clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        animation: glitch 3s infinite linear reverse;
+      }
+
+      @keyframes pulse-insane-glow {
+        0%, 100% {
+          box-shadow: 0 0 15px 5px rgba(var(--glow-color-rgb, 240, 0, 240), 0.2), 0 0 3px 1px rgba(var(--glow-color-rgb, 240, 0, 240), 0.5);
+          border-color: rgba(var(--glow-color-rgb, 240, 0, 240), 0.7);
+        }
+        50% {
+          box-shadow: 0 0 30px 12px rgba(var(--glow-color-rgb, 240, 0, 240), 0.5), 0 0 5px 2px rgba(var(--glow-color-rgb, 240, 0, 240), 1);
+          border-color: var(--glow-color, #f0f);
+        }
+      }
+      .animate-pulse-insane {
+        animation: pulse-insane-glow 2.0s infinite ease-in-out;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1",
+    "jszip": "https://aistudiocdn.com/jszip@^3.10.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-chaos-bg text-chaos-text">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

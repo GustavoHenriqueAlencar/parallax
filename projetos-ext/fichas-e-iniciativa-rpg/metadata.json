@@ -1,0 +1,6 @@
+{
+  "name": "Fichas e Iniciativa RPG",
+  "description": "Gerenciador de fichas de RPG com importador automático por IA (imagem/PDF), controle de iniciativa para combate, rolagem de dados e monstros personalizáveis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

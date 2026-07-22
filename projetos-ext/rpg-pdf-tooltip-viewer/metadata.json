@@ -1,0 +1,6 @@
+{
+  "name": "RPG PDF Tooltip Viewer",
+  "description": "An interactive viewer for RPG PDF books where players and game masters can select text to add and view dynamic tooltips. Export and import tooltip states easily.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Calculadora de Skills RPG",
+  "description": "Calculadora e ficha de RPG para criacao de habilidades de mesa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
